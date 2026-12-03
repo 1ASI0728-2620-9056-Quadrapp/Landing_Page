@@ -11,15 +11,16 @@ test('the Android download button links to the latest APK', () => {
   assert.match(html, new RegExp(`<a[^>]+href="${APK}"[^>]*>[\\s\\S]*?Descargar para Android`));
 });
 
-test('the drivers section links to the web console instead of a dead iOS button', () => {
+test('the landing never links the internal platform console', () => {
+  assert.doesNotMatch(html, /quadrapp-admin-web/);
+  assert.doesNotMatch(html, /Consola web|consola web/);
+});
+
+test('the iOS slot says it is coming soon and is not a link', () => {
   assert.doesNotMatch(html, /Descargar para iOS/);
-  assert.match(html, new RegExp(`<a[^>]+href="${CONSOLE}"[^>]*>[\\s\\S]*?Acceder a la consola web`));
+  assert.match(html, /<span[^>]+class="btn-download secondary-dl is-disabled"[^>]*aria-disabled="true"[^>]*>\s*<span[^>]*>Próximamente en iOS<\/span>/);
 });
 
 test('no download call to action is a link-less button', () => {
   assert.doesNotMatch(html, /<button[^>]*class="btn-download/);
-});
-
-test('the navigation offers the web console', () => {
-  assert.ok((html.match(new RegExp(`href="${CONSOLE}"`, 'g')) ?? []).length >= 2);
 });
