@@ -122,16 +122,13 @@
           </svg>
         </a>
 
-        <a class="btn-download secondary-dl" href="https://quadrapp-admin-web.vercel.app" target="_blank" rel="noopener">
-          <span>Acceder a la consola web</span>
-          <svg class="dl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
-          </svg>
-        </a>
+        <span class="btn-download secondary-dl is-disabled" aria-disabled="true">
+          <span>Próximamente en iOS</span>
+        </span>
       </div>
 
       <p class="download-footnote">
-        APK para Android. La consola web es para el equipo de tu universidad.
+        Disponible como APK para Android. La versión para iOS llegará próximamente.
       </p>
     </div>
   </div>
@@ -414,7 +411,16 @@
     color: var(--color-text-main);
   }
 
-  .secondary-dl:hover {
+  .secondary-dl.is-disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+
+  .secondary-dl.is-disabled:hover {
+    transform: none;
+  }
+
+  .secondary-dl:not(.is-disabled):hover {
     background-color: #f0f7f5;
     border-color: var(--color-teal-primary);
   }
