@@ -115,23 +115,23 @@
 
       <!-- App Download Buttons -->
       <div class="download-buttons">
-        <button class="btn-download primary-dl">
-          <span>Descargar para iOS</span>
-          <svg class="dl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
-          </svg>
-        </button>
-
-        <button class="btn-download secondary-dl">
+        <a class="btn-download primary-dl" href="https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-frontend-mobile/releases/latest/download/quadrapp.apk" download>
           <span>Descargar para Android</span>
           <svg class="dl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
           </svg>
-        </button>
+        </a>
+
+        <a class="btn-download secondary-dl" href="https://quadrapp-admin-web.vercel.app" target="_blank" rel="noopener">
+          <span>Acceder a la consola web</span>
+          <svg class="dl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+          </svg>
+        </a>
       </div>
 
       <p class="download-footnote">
-        Disponibilidad de descarga sujeta al despliegue de tu institución.
+        APK para Android. La consola web es para el equipo de tu universidad.
       </p>
     </div>
   </div>
@@ -388,6 +388,7 @@
 
   .btn-download {
     display: inline-flex;
+    text-decoration: none;
     align-items: center;
     gap: 0.65rem;
     font-size: 0.9375rem;
