@@ -1,24 +1,48 @@
 ---
-const videoId = 'J5McKSZXYkY';
+const videos = [
+  {
+    id: 'MiXk_jPeWRU',
+    label: 'About the Product',
+    title: 'Quadrapp en acción',
+    desc: 'Recorrido por la aplicación y validación con un conductor de la comunidad educativa.',
+  },
+  {
+    id: 'uULrpdWm8vU',
+    label: 'About the Team',
+    title: 'El equipo detrás de Quadrapp',
+    desc: 'Integra Labs cuenta cómo trabajó y qué aportó cada integrante.',
+  },
+];
 ---
 
 <section class="video-section" id="video">
   <div class="container text-center">
-    <span class="section-tag">Video</span>
+    <span class="section-tag">Videos</span>
     <h2 class="section-title">Conoce Quadrapp en acción</h2>
     <p class="section-desc centered">
-      Mira cómo Quadrapp te ayuda a anticipar el estacionamiento antes de salir.
+      Mira cómo Quadrapp te ayuda a anticipar el estacionamiento antes de salir y conoce al equipo que lo construyó.
     </p>
 
-    <div class="video-frame">
-      <iframe
-        src={`https://www.youtube-nocookie.com/embed/${videoId}`}
-        title="Video de presentación de Quadrapp"
-        loading="lazy"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen
-      ></iframe>
+    <div class="video-grid">
+      {videos.map((video) => (
+        <article class="video-card">
+          <div class="video-frame">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${video.id}`}
+              title={`Video ${video.label} de Quadrapp`}
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="video-caption">
+            <span class="video-label">{video.label}</span>
+            <h3>{video.title}</h3>
+            <p>{video.desc}</p>
+          </div>
+        </article>
+      ))}
     </div>
   </div>
 </section>
@@ -39,9 +63,39 @@ const videoId = 'J5McKSZXYkY';
     margin-bottom: 3rem;
   }
 
-  .video-frame {
-    max-width: 960px;
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
     margin: 0 auto;
+    text-align: left;
+  }
+
+  .video-caption {
+    padding-top: 1rem;
+  }
+
+  .video-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-teal-primary);
+  }
+
+  .video-caption h3 {
+    margin: 0.35rem 0 0.25rem;
+    font-size: 1.25rem;
+  }
+
+  .video-caption p {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  .video-frame {
+    width: 100%;
     aspect-ratio: 16 / 9;
     border-radius: var(--radius-lg);
     overflow: hidden;
@@ -64,6 +118,10 @@ const videoId = 'J5McKSZXYkY';
 
     .video-frame {
       border-radius: var(--radius-md);
+    }
+
+    .video-grid {
+      grid-template-columns: 1fr;
     }
   }
 </style>
